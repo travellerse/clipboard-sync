@@ -11,16 +11,15 @@ backtrace = []
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-wayland-client = "0.29.4"
-wl-clipboard-rs = "0.7.0"
-cli-clipboard = "0.2.0"
-arboard = "2.0.0"
-x11-clipboard = "0.5.3"
-terminal-clipboard = "0.3.1"
-nix = "0.23.1"
+wayland-client = "0.31.14"
+wl-clipboard-rs = "0.9.3"
+arboard = "3.6.1"
+x11-clipboard = "0.9.3"
+terminal-clipboard = "0.4.1"
+nix = { version = "0.31.2", features = ["signal", "process"] }
 anyhow = "1.0.44"
-thiserror = "1.0"
+thiserror = "2"
 chrono = "0.4"
-itertools = "0.10"
+itertools = "0.14"
 gag = "1.0"
 clap = { version = "4.0.29", features = ["derive", "wrap_help"] }

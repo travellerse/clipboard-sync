@@ -1,7 +1,6 @@
 use chrono::Local;
 use std::collections::HashSet;
 use std::{thread::sleep, time::Duration};
-use wayland_client::ConnectError;
 use wl_clipboard_rs::paste::Error as PasteError;
 
 use crate::clipboard::*;
@@ -202,9 +201,7 @@ fn get_wayland(n: u8) -> MyResult<Option<Box<dyn Clipboard>>> {
         display: wl_display.clone(),
     };
     let attempt = clipboard.get();
-    if let Err(MyError::WlcrsPaste(PasteError::WaylandConnection(
-        ConnectError::NoCompositorListening,
-    ))) = attempt
+    if let Err(MyError::WlcrsPaste(PasteError::WaylandConnection(_))) = attempt
     {
         return Ok(None);
     }

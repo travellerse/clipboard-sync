@@ -152,7 +152,7 @@ impl Clipboard for ArClipboard {
     fn set(&self, value: &str) -> MyResult<()> {
         env::set_var("WAYLAND_DISPLAY", self.display.clone());
         let mut clipboard = arboard::Clipboard::new()?;
-        clipboard.set_text(value.into())?;
+        clipboard.set_text(value)?;
 
         Ok(())
     }

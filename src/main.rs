@@ -92,7 +92,7 @@ fn run() {
     log::info!("starting clipboard sync");
     loop_with_error_pain_management(
         sync::get_clipboards().unwrap(),
-        |cb| sync::keep_synced(cb),
+        sync::keep_synced,
         |_| sync::get_clipboards().unwrap(),
     )
     .unwrap();
@@ -120,6 +120,7 @@ pub fn kill_after(pid: Pid, seconds: u64) {
 /// If the action fails:
 /// - 1. run a recovery step to manipulate the input
 /// - 2. attempt to execute the action again
+///
 /// If the action fails too frequently, exit
 fn loop_with_error_pain_management<
     Input,
